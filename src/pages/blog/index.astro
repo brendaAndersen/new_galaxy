@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const relativityPost = posts.find((post) => post.id === 'relatividade');
+const otherPosts = posts.filter((post) => post.id !== 'relatividade');
+const topics = [
+	{ title: 'Princípio da relatividade', anchor: 'princípio-da-relatividade', description: 'Referenciais inerciais e as leis que todos os observadores compartilham.' },
+	{ title: 'Galileu e Newton', anchor: 'galileu-e-a-segunda-lei-de-newton', description: 'Como posição e velocidade mudam, enquanto a aceleração se preserva.' },
+	{ title: 'Equações de Maxwell', anchor: 'maxwell-e-a-mudança-de-referencial', description: 'A conexão entre campos elétricos, magnéticos e movimento.' },
+	{ title: 'Velocidade da luz', anchor: 'a-velocidade-da-luz', description: 'Por que a luz desafia a composição clássica de velocidades.' },
+	{ title: 'A hipótese do éter', anchor: 'a-hipótese-do-éter', description: 'A busca por um meio para a luz e o caminho para a relatividade especial.' },
+	{ title: 'Experimento de Fizeau', anchor: 'o-experimento-de-fizeau', description: 'Uma roda dentada, um espelho e uma medida da velocidade da luz.' },
+	{ title: 'Transformações de Lorentz', anchor: 'transformações-de-lorentz', description: 'Espaço e tempo juntos: fator γ, transformação inversa e exemplo passo a passo.' },
+	{ title: 'Tempo, comprimento e causalidade', anchor: 'relatividade-da-simultaneidade', description: 'Simultaneidade, tempo próprio, contração e os limites das relações causais.' },
+	{ title: 'Exercícios comentados', anchor: 'exercícios-com-resolução', description: 'Oito questões do básico ao desafio, com resoluções para abrir depois de tentar.' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main class="mx-auto w-240 max-w-[calc(100%-2em)] p-4 min-[721px]:py-12">
+			{relativityPost && (
+				<section id="relatividade" lang="pt-BR" aria-labelledby="relatividade-title" class="mb-14 scroll-mt-6">
+					<div class="rounded-3xl bg-panel p-6 sm:p-10">
+						<p class="mb-4 text-sm font-bold uppercase tracking-widest text-cyan-200">Física · Guia de estudo</p>
+						<h1 id="relatividade-title" class="mb-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">Relatividade</h1>
+						<p class="mb-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">De Galileu a Lorentz: entenda espaço, tempo e velocidade da luz com exemplos passo a passo e oito exercícios com resolução comentada.</p>
+						<a href={`/blog/${relativityPost.id}/`} class="inline-flex min-h-11 items-center gap-3 rounded-xl bg-white px-5 py-3 text-base font-bold text-blue-700 no-underline transition-colors hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">Ler o guia completo <span aria-hidden="true">↗</span></a>
+						<p class="mb-0 mt-5 text-sm text-slate-400">Baseado no material Relatividade — Aula 2 · Prof. Joniel Carlos Francisco Alves dos Santos</p>
+					</div>
+					<div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{topics.map((topic, i) => (
+							<a href={`/blog/${relativityPost.id}/#${topic.anchor}`} class="group rounded-2xl border border-subtle bg-surface p-5 no-underline transition-colors hover:border-accent/40 hover:bg-accent/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+								<span class="mb-4 block text-sm font-bold text-accent">0{i + 1}</span>
+								<h2 class="mb-2 text-lg font-bold text-ink group-hover:text-accent">{topic.title}</h2>
+								<p class="m-0 text-sm leading-relaxed text-body">{topic.description}</p>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
+			<section aria-labelledby="other-posts-title">
+				<h2 id="other-posts-title" lang="pt-BR" class="mb-6 text-2xl font-bold">Outras publicações</h2>
+				<ul class="m-0 flex list-none flex-wrap gap-2 p-0 min-[721px]:gap-8">
+					{otherPosts.map((post, i) => (
+						<li
+							class:list={[
+								'w-full text-center',
+								i === 0 ? 'min-[721px]:mb-4' : 'min-[721px]:w-[calc(50%-1rem)] min-[721px]:text-left',
+							]}
+						>
+							<a href={`/blog/${post.id}/`} class="group block no-underline transition duration-200">
+								{post.data.heroImage && (
+									<Image
+										width={720}
+										height={360}
+										src={post.data.heroImage}
+										alt=""
+										class:list={['mb-2 rounded-xl transition duration-200 group-hover:shadow-card', i === 0 && 'w-full']}
+									/>
+								)}
+								<h4
+									class:list={[
+										'm-0 leading-none text-ink transition duration-200 group-hover:text-accent',
+										i === 0 && 'text-[1.563em] min-[721px]:text-[2.369rem]',
+									]}
+								>
+									{post.data.title}
+								</h4>
+								{!post.data.heroImage && <p lang={post.data.lang} class="mx-auto mb-3 mt-3 max-w-2xl text-base leading-relaxed text-body">{post.data.description}</p>}
+								<p class="m-0 text-muted transition duration-200 group-hover:text-accent">
+									<FormattedDate date={post.data.pubDate} />
+								</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

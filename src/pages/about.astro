@@ -1,0 +1,74 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const principles = [
+	{ number: '01', title: 'Intuição antes da fórmula', text: 'Comece pela pergunta física: o que está mudando, o que está sendo medido e por que esse conceito importa?' },
+	{ number: '02', title: 'Raciocínio passo a passo', text: 'Acompanhe as definições, as hipóteses e as contas. Entender o caminho é tão importante quanto chegar ao resultado.' },
+	{ number: '03', title: 'Aprender fazendo', text: 'Tente os exercícios antes de abrir as resoluções. Use os exemplos e os erros comuns para revisar seu raciocínio.' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={`Sobre | ${SITE_TITLE}`} description="Conheça o Física em Foco: um blog para estudar física e matemática com intuição, exemplos passo a passo e exercícios comentados." />
+	</head>
+	<body>
+		<Header />
+		<main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
+			<section aria-labelledby="about-title" class="max-w-3xl pb-10 sm:pb-14">
+				<p class="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-accent">Sobre o Física em Foco</p>
+				<h1 id="about-title" class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">Entender a física começa com <span class="text-accent">boas perguntas.</span></h1>
+				<p class="mb-5 text-lg leading-relaxed text-body">Como descrever um movimento? O que um campo representa? Por que espaço e tempo dependem do observador? Este blog é um espaço para explorar essas perguntas e construir as ferramentas para respondê-las.</p>
+				<p class="m-0 text-lg leading-relaxed text-body">A proposta é conectar a intuição física à linguagem matemática, dos fundamentos do cálculo à relatividade especial. Cada guia oferece uma sequência de estudo com explicações, exemplos e oportunidades para praticar.</p>
+			</section>
+
+			<section aria-labelledby="approach-title" class="border-t border-subtle py-10 sm:py-12">
+				<h2 id="approach-title" class="mb-7 text-2xl font-bold sm:text-3xl">Como estudamos por aqui</h2>
+				<div class="grid gap-5 md:grid-cols-3">
+					{principles.map((principle) => (
+						<div class="rounded-2xl border border-subtle bg-surface p-6">
+							<span class="mb-4 block text-sm font-bold text-accent">{principle.number}</span>
+							<h3 class="mb-3 text-xl font-bold leading-snug">{principle.title}</h3>
+							<p class="m-0 text-base leading-relaxed text-body">{principle.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section aria-labelledby="reading-title" class="rounded-3xl bg-subtle/50 p-6 sm:p-9">
+				<p class="mb-2 text-xs font-bold uppercase tracking-widest text-accent">Escolha seu ponto de partida</p>
+				<h2 id="reading-title" class="mb-6 text-2xl font-bold sm:text-3xl">Da base matemática às ideias da física</h2>
+				<div class="grid gap-6 md:grid-cols-2">
+					<div>
+						<h3 class="mb-2 text-xl font-bold">Revisar os fundamentos</h3>
+						<p class="mb-4 text-base leading-relaxed">Derivadas, integrais, integração por partes e o operador ∇: as ferramentas para começar a ler as equações.</p>
+						<a href="/blog/calculo-basico-e-nabla/" class="text-base font-bold no-underline hover:underline">Estudar cálculo e nabla <span aria-hidden="true">→</span></a>
+					</div>
+					<div>
+						<h3 class="mb-2 text-xl font-bold">Explorar espaço e tempo</h3>
+						<p class="mb-4 text-base leading-relaxed">Referenciais, velocidade da luz e transformações de Lorentz: um percurso da mecânica clássica à relatividade.</p>
+						<a href="/blog/relatividade/" class="text-base font-bold no-underline hover:underline">Estudar relatividade <span aria-hidden="true">→</span></a>
+					</div>
+				</div>
+			</section>
+
+			<section aria-labelledby="sources-title" class="max-w-3xl pt-10 sm:pt-12">
+				<h2 id="sources-title" class="mb-4 text-2xl font-bold">Estudo com contexto e referências</h2>
+				<p class="mb-6 text-base leading-relaxed text-body">Os guias identificam os materiais de base e incluem referências para aprofundamento. Fórmulas vêm acompanhadas de suas condições de uso, e os exemplos ajudam a conferir unidades, sinais e interpretações. Use o conteúdo como apoio à leitura de livros, às aulas e à sua própria prática.</p>
+				<a href="/blog/" class="inline-flex min-h-12 items-center gap-3 rounded-xl bg-action px-5 py-3 text-base font-bold text-white no-underline hover:bg-accent-dark">Explorar os guias de estudo <span aria-hidden="true">→</span></a>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main a:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
+	}
+</style>

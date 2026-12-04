@@ -1,0 +1,48 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props { hasArticleIndex?: boolean; }
+const { hasArticleIndex = false } = Astro.props;
+---
+
+<header data-site-header class="sticky top-0 z-40 border-b border-subtle/80 bg-surface/95 px-4 backdrop-blur-md sm:px-6">
+	<nav aria-label="Main navigation" class="mx-auto flex min-h-20 max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+		<a
+			href="/"
+			class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg text-base font-bold tracking-tight text-ink no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-xl"
+		>
+			<span class="flex size-8 items-center justify-center rounded-xl bg-action text-white" aria-hidden="true">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+					<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" fill="currentColor" />
+				</svg>
+			</span>
+			{SITE_TITLE}
+		</a>
+		<div class="order-last flex w-full items-center justify-center gap-1 rounded-2xl bg-subtle/40 p-1 sm:order-none sm:w-auto">
+			<HeaderLink href="/">Home</HeaderLink>
+			<HeaderLink href="/blog">Blog</HeaderLink>q
+			<HeaderLink href="/about">Sobre</HeaderLink>
+		</div>
+		<div class="flex items-center gap-2">
+			<ThemeToggle />
+			{hasArticleIndex && (
+				<button type="button" data-open-article-index aria-label="Abrir índice do artigo" aria-controls="article-index-menu" aria-expanded="false" aria-haspopup="dialog" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-subtle bg-surface text-body hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:hidden">
+					<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+				</button>
+			)}
+		</div>
+	</nav>
+</header>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-site-header]');
+	if (header) {
+		const updateHeaderHeight = () => {
+			document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+		};
+		updateHeaderHeight();
+		new ResizeObserver(updateHeaderHeight).observe(header);
+	}
+</script>

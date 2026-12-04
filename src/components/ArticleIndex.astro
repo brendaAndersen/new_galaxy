@@ -1,0 +1,112 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[]; }
+const { headings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+{sections.length > 0 && (
+	<aside class="contents min-w-0 lg:sticky lg:top-[calc(var(--header-height,5rem)+1.5rem)] lg:block lg:self-start" aria-label="Índice do artigo">
+		<div class="hidden rounded-2xl border border-subtle bg-surface p-5 lg:block">
+			<p class="mb-4 text-xs font-bold uppercase tracking-widest text-muted">Neste artigo</p>
+			<nav aria-label="Seções do artigo" class="max-h-[calc(100dvh-var(--header-height,5rem)-10rem)] overflow-y-auto overscroll-contain">
+				<ul class="m-0 list-none space-y-1 p-0">
+					{sections.map((section) => <li><a data-index-link href={`#${section.slug}`} class="block rounded-lg px-3 py-2 text-sm leading-snug text-body no-underline hover:bg-subtle/50 hover:text-accent">{section.text}</a></li>)}
+				</ul>
+			</nav>
+			<a href="#page-top" class="mt-4 block border-t border-subtle pt-4 text-sm font-bold no-underline hover:underline">↑ Voltar ao topo</a>
+		</div>
+		<dialog id="article-index-menu" aria-labelledby="article-index-title" class="fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-[min(22rem,calc(100%-2rem))] max-w-none border-0 border-l border-subtle bg-surface p-0 text-body shadow-xl">
+			<div class="flex h-full flex-col p-5">
+				<div class="mb-4 flex items-center justify-between gap-3 border-b border-subtle pb-4">
+					<h2 id="article-index-title" class="m-0 text-lg font-bold">Índice do artigo</h2>
+					<button type="button" data-close-article-index autofocus aria-label="Fechar índice do artigo" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-subtle bg-surface text-body hover:text-accent">
+						<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6" /></svg>
+					</button>
+				</div>
+			<nav aria-label="Seções do artigo no celular" class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+				<ul class="m-0 list-none space-y-1 p-0">
+					{sections.map((section) => <li><a data-index-link href={`#${section.slug}`} class="block rounded-lg px-3 py-2 text-sm leading-snug text-body no-underline hover:bg-subtle/50 hover:text-accent">{section.text}</a></li>)}
+				</ul>
+			</nav>
+			<a data-close-index-link href="#page-top" class="mt-4 block border-t border-subtle pt-4 text-sm font-bold no-underline hover:underline">↑ Voltar ao topo</a>
+			</div>
+		</dialog>
+	</aside>
+)}
+
+<style>
+	a[aria-current='location'] {
+		background: var(--color-subtle);
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+	dialog::backdrop {
+		background: rgb(0 0 0 / 55%);
+		backdrop-filter: blur(3px);
+	}
+	:global(html:has(#article-index-menu[open])) {
+		overflow: hidden;
+	}
+	a:focus-visible, button:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+</style>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#article-index-menu');
+	const menuButton = document.querySelector<HTMLButtonElement>('[data-open-article-index]');
+	const desktop = window.matchMedia('(min-width: 64rem)');
+	if (dialog && menuButton) {
+		menuButton.addEventListener('click', () => {
+			if (desktop.matches) return;
+			dialog.showModal();
+			menuButton.setAttribute('aria-expanded', 'true');
+		});
+		dialog.querySelector('[data-close-article-index]')?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+		dialog.addEventListener('click', (event) => {
+			if (event.target instanceof Element) {
+				const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+				if (link) {
+					dialog.close();
+					// Move keyboard focus to the section after the modal releases it.
+					const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+					if (target) {
+						if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+						target.focus({ preventScroll: true });
+					}
+				}
+			}
+			if (event.target === dialog) {
+				const bounds = dialog.getBoundingClientRect();
+				if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+			}
+		});
+		desktop.addEventListener('change', (event) => { if (event.matches && dialog.open) dialog.close(); });
+	}
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-index-link]')];
+	const sections = [...document.querySelectorAll<HTMLElement>('[data-article-content] h2[id]')];
+	let scheduled = false;
+	function updateIndex() {
+		scheduled = false;
+		let current = '';
+		const offset = (document.querySelector('[data-site-header]')?.getBoundingClientRect().height ?? 80) + 32;
+		for (const section of sections) {
+			if (section.getBoundingClientRect().top <= offset) current = section.id;
+			else break;
+		}
+		for (const link of links) {
+			if (decodeURIComponent(link.hash.slice(1)) === current) link.setAttribute('aria-current', 'location');
+			else link.removeAttribute('aria-current');
+		}
+	}
+	function scheduleUpdate() {
+		if (!scheduled) { scheduled = true; requestAnimationFrame(updateIndex); }
+	}
+	window.addEventListener('scroll', scheduleUpdate, { passive: true });
+	window.addEventListener('resize', scheduleUpdate);
+	window.addEventListener('load', scheduleUpdate);
+	updateIndex();
+</script>

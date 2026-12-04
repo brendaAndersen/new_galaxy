@@ -1,0 +1,113 @@
+/*
+  Estilos globais em Tailwind. O visual original é baseado no CSS padrão do Bear Blog.
+  https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md (MIT)
+*/
+@import 'tailwindcss';
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+	--color-accent: #2337ff;
+	--color-accent-dark: #000d8a;
+	--color-ink: rgb(15 18 25);
+	--color-muted: rgb(96 115 159);
+	--color-subtle: rgb(229 233 240);
+	--color-body: rgb(34 41 57);
+	--color-page: #fff;
+	--color-surface: #fff;
+	--color-panel: #0f1219;
+	--color-action: #2337ff;
+	--shadow-card:
+		0 2px 6px rgb(96 115 159 / 25%), 0 8px 24px rgb(96 115 159 / 33%),
+		0 16px 32px rgb(96 115 159 / 33%);
+}
+
+:root {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--color-page: #0d111b;
+	--color-surface: #161d2b;
+	--color-ink: #f1f5ff;
+	--color-body: #ced7e8;
+	--color-muted: #9aaac6;
+	--color-subtle: #2b3549;
+	--color-accent: #9daeff;
+	--color-accent-dark: #1827c7;
+}
+
+/* Elementos HTML sem classe (necessário para o conteúdo vindo de Markdown/MDX) */
+@layer base {
+	body {
+		@apply m-0 bg-page bg-linear-to-b from-subtle/50 to-page bg-size-[100%_600px] bg-no-repeat text-[18px] leading-[1.7] wrap-break-word text-body min-[721px]:text-[20px];
+		font-family: var(--font-atkinson), sans-serif;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply mb-2 leading-[1.2] font-normal text-ink;
+	}
+	h1 {
+		@apply text-[3.052em];
+	}
+	h2 {
+		@apply text-[2.441em];
+	}
+	h3 {
+		@apply text-[1.953em];
+	}
+	h4 {
+		@apply text-[1.563em];
+	}
+	h5 {
+		@apply text-[1.25em];
+	}
+	strong,
+	b {
+		@apply font-bold;
+	}
+	a {
+		@apply text-accent;
+	}
+	p {
+		@apply mb-4;
+	}
+	ul {
+		@apply list-disc pl-6;
+	}
+	ol {
+		@apply list-decimal pl-6;
+	}
+	textarea,
+	input {
+		@apply text-base;
+	}
+	textarea {
+		@apply w-full;
+	}
+	table {
+		@apply w-full;
+	}
+	img {
+		@apply h-auto max-w-full rounded-lg;
+	}
+	code {
+		@apply rounded-xs bg-subtle px-1.25 py-0.5;
+	}
+	pre {
+		@apply rounded-lg p-6;
+	}
+	pre > code {
+		@apply bg-transparent p-0;
+	}
+	blockquote {
+		@apply m-0 border-l-4 border-accent pl-5 text-[1.333em];
+	}
+	hr {
+		@apply border-0 border-t border-subtle;
+	}
+}
