@@ -11,8 +11,6 @@ minimumReleaseAgeExclude:
   - '@astrojs/vue-renderer@0.1.1'
   - '@astrojs/vue@7.1.5'
 overrides:
-  astro@<=7.4.4: ^7.4.5
-  astro@>=5.14.3 <=7.4.6: ^7.4.7
   cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
