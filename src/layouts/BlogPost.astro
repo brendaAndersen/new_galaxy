@@ -33,7 +33,7 @@ const hasIndex = headings.some((heading) => heading.depth === 2);
 							class="mx-auto block rounded-xl shadow-card"
 						/>}
 				</div>
-				<div data-article-content class:list={['mx-auto w-full max-w-180 text-body [&_p]:mb-8', { 'study-guide': lang === 'pt-BR' }]}>
+				<div data-article-content class:list={['mx-auto w-full max-w-180 text-body text-justify [&_p]:mb-8', { 'study-guide': lang === 'pt-BR' }]}>
 					<div class="mb-4 py-4 text-center leading-none">
 						<div class="mb-2 text-muted">
 							<FormattedDate date={pubDate} />
@@ -43,7 +43,7 @@ const hasIndex = headings.some((heading) => heading.depth === 2);
 								</div>
 							)}
 						</div>
-						<h1 class="mb-2">{title}</h1>
+						<h1 class="mb-2 text-4xl">{title}</h1>
 						<hr />
 					</div>
 					<slot />

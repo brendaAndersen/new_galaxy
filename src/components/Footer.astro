@@ -1,10 +1,16 @@
 ---
+import { Heart } from '@lucide/astro';
+
 const today = new Date();
 ---
 
 <footer class="bg-linear-to-b from-subtle/50 to-page px-4 pt-8 pb-24 text-center text-muted">
-	&copy; {today.getFullYear()}. All rights reserved.
-	<div class="mt-4 flex justify-center gap-4">
-		<p>Desenvolvido por Huston</p>
-	</div>
+  <p class="m-0">
+    &copy; {today.getFullYear()}. Todos os direitos reservados.
+  </p>
+
+  <div class="mt-4 flex items-center justify-center gap-1">
+    <p class="m-0">Desenvolvido com</p>
+    <Heart size={16} />
+  </div>
 </footer>

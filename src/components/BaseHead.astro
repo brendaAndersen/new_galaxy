@@ -3,7 +3,6 @@
 import '../styles/tailwind.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
-import { Font } from 'astro:assets';
 
 interface Props {
 	title: string;
@@ -33,7 +32,6 @@ const { title, description, image = FallbackImage } = Astro.props;
 
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-atkinson" preload />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

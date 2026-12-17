@@ -40,7 +40,6 @@ const topics = [
 						<h1 id="relatividade-title" class="mb-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">Relatividade</h1>
 						<p class="mb-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">De Galileu a Lorentz: entenda espaço, tempo e velocidade da luz com exemplos passo a passo e oito exercícios com resolução comentada.</p>
 						<a href={`/blog/${relativityPost.id}/`} class="inline-flex min-h-11 items-center gap-3 rounded-xl bg-white px-5 py-3 text-base font-bold text-blue-700 no-underline transition-colors hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">Ler o guia completo <span aria-hidden="true">↗</span></a>
-						<p class="mb-0 mt-5 text-sm text-slate-400">Baseado no material Relatividade — Aula 2 · Prof. Joniel Carlos Francisco Alves dos Santos</p>
 					</div>
 					<div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{topics.map((topic, i) => (
@@ -82,9 +81,6 @@ const topics = [
 									{post.data.title}
 								</h4>
 								{!post.data.heroImage && <p lang={post.data.lang} class="mx-auto mb-3 mt-3 max-w-2xl text-base leading-relaxed text-body">{post.data.description}</p>}
-								<p class="m-0 text-muted transition duration-200 group-hover:text-accent">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
 							</a>
 						</li>
 					))}

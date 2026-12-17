@@ -41,8 +41,7 @@
 @layer base {
 	body {
 		@apply m-0 bg-page bg-linear-to-b from-subtle/50 to-page bg-size-[100%_600px] bg-no-repeat text-[18px] leading-[1.7] wrap-break-word text-body min-[721px]:text-[20px];
-		font-family: var(--font-atkinson), sans-serif;
-	}
+  font-family: 'Atkinson', sans-serif;	}
 	h1,
 	h2,
 	h3,
@@ -109,5 +108,20 @@
 	}
 	hr {
 		@apply border-0 border-t border-subtle;
+	}
+	@font-face {
+		font-family: 'Atkinson';
+		src: url('../assets/fonts/atkinson-regular.woff') format('woff');
+		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'Atkinson';
+		src: url('../assets/fonts/atkinson-bold.woff') format('woff');
+		font-weight: 700;
+		font-style: normal;
+		font-display: swap;
 	}
 }

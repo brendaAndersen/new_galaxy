@@ -323,7 +323,6 @@ Dois eventos têm Δt = 5 μs e Δx = 900 m em S, com Δy = Δz = 0. Calcule o i
 - Medir o comprimento de um objeto em movimento exige simultaneidade no referencial da medição.
 - O intervalo do espaço-tempo permite conferir os cálculos e classificar relações causais.
 
-**Material de base:** *Relatividade — Aula 2*, Prof. Joniel Carlos Francisco Alves dos Santos, PDF fornecido pelo usuário, páginas 2–7. Texto de estudo reescrito a partir dos temas da aula.
 
 **Referências indicadas no material:** R. M. Eisberg, *Fundamentos da física moderna* (1979); F. Caruso e V. Oguri, *Física moderna – origens clássicas e fundamentos quânticos* (2006); A. P. French, *Special relativity* (1968).
 

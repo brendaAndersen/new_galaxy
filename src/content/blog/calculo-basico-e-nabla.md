@@ -27,7 +27,7 @@ Isso importa porque a variação média **Δf/Δx** usa um intervalo diferente d
 
 ## Derivadas: taxas de variação
 
-> **f′(x) = limₕ→₀ [f(x + h) − f(x)]/h**
+> **f'(x) = limₕ→₀ [f(x + h) − f(x)]/h**
 
 Geometricamente, a derivada é a inclinação da reta tangente ao gráfico. Uma derivada positiva indica crescimento local; uma negativa indica decrescimento local. Uma derivada nula em um ponto não garante, sozinha, um máximo ou mínimo: f(x) = x³ tem f′(0) = 0 e continua crescendo.
 
