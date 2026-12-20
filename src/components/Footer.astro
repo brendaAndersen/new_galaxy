@@ -4,13 +4,21 @@ import { Heart } from '@lucide/astro';
 const today = new Date();
 ---
 
-<footer class="bg-linear-to-b from-subtle/50 to-page px-4 pt-8 pb-24 text-center text-muted">
-  <p class="m-0">
-    &copy; {today.getFullYear()}. Todos os direitos reservados.
-  </p>
+<footer class="relative bg-linear-to-b from-subtle/50 to-page px-4 pt-2 pb-4 text-muted">
 
-  <div class="mt-4 flex items-center justify-center gap-1">
-    <p class="m-0">Desenvolvido com</p>
-    <Heart size={16} />
+  <div class="flex items-center justify-between">
+    <p class="m-0 text-right text-base">
+      Todos os direitos reservados.
+    </p>
+
+    <p class="m-0 text-left text-base">
+      &copy; {today.getFullYear()}
+    </p>
   </div>
+
+  <div class="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1">
+    <p class="m-0 text-base">Desenvolvido com</p>
+    <Heart size={16} color="red" />
+  </div>
+
 </footer>

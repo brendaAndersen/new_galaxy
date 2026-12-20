@@ -1,0 +1,61 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE } from '../consts';
+import { Home, Rocket, Sparkles } from '@lucide/astro';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead
+      title={`404 - Página não encontrada | ${SITE_TITLE}`}
+      description="A página que você procura não foi encontrada."
+    />
+  </head>
+
+  <body class="m-0 overflow-hidden">
+    <main
+      style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;"
+      class="fixed inset-0 flex items-center justify-center overflow-y-auto px-4 py-8"
+    >
+      <section
+        aria-labelledby="error-title"
+        class="mx-auto flex w-full max-w-2xl flex-col items-center text-center"
+      >
+        <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-subtle bg-subtle/60 text-accent shadow-sm">
+          <Rocket size={38} strokeWidth={1.6} />
+        </div>
+
+        <div class="p-4 mb-4 inline-flex items-center gap-2 rounded-full border border-subtle/80 bg-subtle/40 text-sm font-bold text-accent">
+          <span>Erro 404</span>
+        </div>
+
+        <h1
+          id="error-title"
+          class="mb-5 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl"
+        >
+          Perdido no espaço?
+        </h1>
+
+        <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-body">
+          Parece que você encontrou uma página que não existe.
+          Talvez ela tenha desaparecido em outra galáxia.
+        </p>
+
+        <p class="mx-auto mb-8 max-w-xl text-base leading-relaxed text-muted">
+          Não se preocupe, você pode voltar para a página inicial e continuar sua jornada.
+        </p>
+      <a
+        href={import.meta.env.BASE_URL}
+        class="group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-action px-6 py-3 font-bold text-white no-underline shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg hover:shadow-action/30 active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-20 bg-white/25 transition-all duration-500 ease-out group-hover:left-[150%]"        />
+
+        <span class="p-1 text-sm">Voltar ao início</span>
+      </a>
+      </section>
+    </main>
+  </body>
+</html>
